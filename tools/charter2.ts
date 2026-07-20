@@ -1,0 +1,11 @@
+import { Player } from './player';
+const p = new Player({ name: '违约调试', hqPortId: 'sha', fundTier: 'rich', perk: 'veteran' });
+p.cmd('UNLOCK_PORT', 'sin'); p.cmd('UNLOCK_PORT', 'tyo');
+p.run(5);
+const ship = p.s.ships[0];
+const order = p.s.orders.find((o) => o.status === 'open')!;
+p.cmd('ACCEPT_ORDER', order.id, { shipId: ship.id });
+console.log('charter:', JSON.stringify(ship.charter), 'route:', ship.routeId, 'status:', ship.status);
+order.deadlineDay = p.day + 1;
+p.run(4);
+console.log(`d${p.day} order=${order.status} charter=${JSON.stringify(ship.charter)} route=${ship.routeId} at=${ship.atPortId ?? '-'} routes含专线=${p.s.routes.some((r) => r.charter)}`);
